@@ -65,7 +65,7 @@ class CRM_Eventmembershipsignup_Admin {
 
       // If the user is switching what entity they are adding on delete the options for the old entity.
       else {
-        $deleteMes[$existing->entity_ref_id] = $existing->entity_table;
+        $deleteMes[$existing->entity_ref_id ?? ''] = $existing->entity_table;
       }
     }
     foreach ($deleteMes as $ref => $table) {
@@ -73,7 +73,7 @@ class CRM_Eventmembershipsignup_Admin {
     }
 
     // options as updated by the user
-    $otherRefs = explode(',', $entityRefId);
+    $otherRefs = explode(',', $entityRefId ?? '');
 
     // Deal with add-ons that the user as removed
     $delete = array_diff($currentAdditional, $otherRefs);
