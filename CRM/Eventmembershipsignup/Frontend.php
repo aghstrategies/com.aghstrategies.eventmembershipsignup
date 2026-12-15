@@ -205,6 +205,18 @@ HERESQL;
       //get some context for a membership add
       $participant = civicrm_api3('Participant', 'getsingle', array('id' => $objectRef->entity_id));
     }
+    // prevent adding membership twice
+    $participantStatusClass = CRM_Event_PseudoConstant::participantStatus(
+      $participant['participant_status_id'], NULL, 'class'
+    );
+    if (!in_array($participantStatusClass, ['Positive', 'Pending'], TRUE)) {
+      // skip on waiting or negative participant status
+      return;
+    }
+    if ($participantStatusClass === 'Pending' && !$contributionId) {
+      // skip on pending participant status if no contribution is associated yet  
+      return;
+    }
     try {
       $newMemParams = array(
         'membership_type_id' => $entityRefId,
